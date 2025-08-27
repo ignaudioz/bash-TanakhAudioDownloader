@@ -77,7 +77,7 @@ if [[ $chapter == "all" || $chapter == "ALL" ]]; then
     exit 0
   else
     echo "Downloading book: '${book}' chapter: '${i}'"
-    wget -q -O "$name" "${url}t${bookNum}${i}.mp3"
+    wget -q -O "$name" "${tempurl}"
   fi
   done
 
