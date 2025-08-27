@@ -72,12 +72,11 @@ if [[ $chapter == "all" || $chapter == "ALL" ]]; then
       tempurl=""
       (($i<=9)) && { name="${book}chapter0${i}.mp3"; tempurl="${url}t${bookNum}0${i}.mp3"; } || { name="${book}chapter${i}.mp3"; tempurl="${url}t${bookNum}${i}.mp3"; }
        
-      echo "${url}"
   if wget --spider --server-response --timeout=10 "${tempurl}" 2>&1 | grep -q "HTTP/.* 404"; then
     echo "Finished"
     exit 0
   else
-    echo "Downloading book: '${book}' chapter: '${i}"
+    echo "Downloading book: '${book}' chapter: '${i}'"
     wget -q -O "$name" "${url}t${bookNum}${i}.mp3"
   fi
   done
